@@ -1,0 +1,169 @@
+deep_flatten, iteration tool, recursion, generators, making iterators, looping
+suppress, classes, context managers, dataclasses, decorators, generators, exception handling
+OrderedSet, classes, dictionaries, dunder methods, making iterators, efficiency
+to_jsonl mini, file processing, command line interfaces
+ini2csv.py, regular expressions, csv, text processing, file processing, argument parsing, command line interfaces, slicing
+print_call_time mini, decorators
+auto_repr mini beta, 
+duplicates_only mini, dictionaries, efficiency
+parent_directory mini beta, file navigation, function
+Paragraphs beta, making iterators, looping
+jsonify mini, decorators
+FuzzyString, classes, text processing, unicode
+first mini, 
+get_shared_keys mini, dictionaries, function
+groot mini, decorators
+window, generators, making iterators
+Maximum repeats mini beta, dictionaries, efficiency
+Row mini, classes
+lucas, text processing, command line interfaces
+maybe, classes, dunder methods
+tags_equal, regular expressions, comprehensions, text processing, ternary operator, slicing
+is_iterator mini, 
+record_calls, classes, dataclasses, decorators
+only_once mini, decorators
+thirty_seven mini, decorators, function
+interleave, iteration tool, comprehensions, list, generators, making iterators, looping
+paste_code mini, looping, exception handling, function
+EasyDict, classes
+condense_csv, dictionaries, csv, comprehensions, text processing, file processing
+format_fixed_width, comprehensions, list, generators, text processing, ternary operator
+PermaDict, classes, dunder methods, making iterators
+sort_by_column.py, csv, comprehensions, sorting, file processing, argument parsing, exception handling, command line interfaces
+four, math, text processing, looping, command line interfaces, conditionals
+CyclicList, classes, iterable class, generators, making iterators
+remove_empty mini, command line interfaces
+flatten_dict, flatten_dict
+normalize_sentences, regular expressions, text processing, looping, slicing
+RomanNumeral, classes, dunder methods, looping
+ages, text processing
+cd, classes, context managers, dataclasses
+MaxCounter mini, classes
+reprtools, decorators, comprehensions, introspection
+markdownify, regular expressions, text processing
+float_range, classes, math, generators, dunder methods, making iterators
+RandomLooper, classes, iterable class, comprehensions, list, generators, dunder methods
+nostar mini, 
+print_call_info mini, decorators
+alias, classes, properties, dataclasses, descriptors
+Vector, classes, dataclasses, slots, generators, dunder methods, making iterators, efficiency
+minmax (part 2), minmax (part 2)
+Unpacker, classes, iterable class, dictionaries, dunder methods
+MutableString, classes, context managers, dunder methods, text processing
+SequenceZip, classes, comprehensions, generators, dunder methods
+last_lines, regular expressions, list, text processing, making iterators, file processing, binary files, slicing
+strict_zip, iteration tool, comprehensions, generators, making iterators, exception handling
+loop_helper, comprehensions, generators, looping
+chunked, iteration tool, comprehensions, generators, making iterators, looping, slicing
+easyclass, classes, dataclasses, iterable class, decorators
+Timer, classes, context managers, decorators
+FancyReader, classes, iterable class, dictionaries, csv, making iterators, file processing
+dramatic print, 
+SliceView, iterable class, math, recursion, generators, making iterators
+Grouper, classes, dunder methods
+concat_check.py, regular expressions, file processing, binary files, command line interfaces
+cached_property, classes, properties, decorators, descriptors
+ChainSequence, ChainSequence
+csv_columns, dictionaries, comprehensions, list, looping, file processing
+make_file, classes, context managers
+PiecewiseRange, classes, comprehensions, generators, dunder methods, ternary operator
+update_reviews, csv, comprehensions, file processing, argument parsing, command line interfaces
+final_class, decorators, metaclasses, constructor
+MutableString (part 2) beta, MutableString (part 2) beta
+natural_sort, regular expressions, comprehensions, text processing, sorting, ternary operator
+Timer (redux), Timer (redux)
+validators, classes, descriptors, dunder methods, constructor, weak references
+iconv.py, unicode, file processing, binary files, argument parsing, command line interfaces
+ProxyDict, ProxyDict
+partial, classes, decorators, comprehensions, generators
+loop_tracker, properties, iteration tool, making iterators, exception handling
+SortedList beta, classes, comprehensions, dunder methods, sorting, efficiency, exception handling
+FancyReader (redux), FancyReader (redux)
+grep, regular expressions, math, text processing, looping, argument parsing, command line interfaces
+instance_tracker, constructor, weak references
+MonthDelta, classes, dataclasses, dunder methods
+easyjson, classes, comprehensions, recursion
+my_builtins, making iterators, looping, constructor, exception handling
+unicode_escape.py beta, comprehensions, text processing, looping, ternary operator, unicode, file processing, argument parsing, command line interfaces, file navigation
+find_duplicates, file processing, binary files, efficiency
+MinHeap, classes, slots, efficiency
+SequenceZip (part 2), SequenceZip (part 2)
+track_instances, track_instances
+iospy, classes, context managers, properties
+pattern_rename.py, regular expressions, command line interfaces
+FieldTracker, classes, dictionaries, comprehensions
+class_property, classes, decorators, descriptors
+tee.py, regular expressions, comprehensions, text processing, binary files, argument parsing, command line interfaces, file navigation
+overload, classes, decorators, generators, exception handling
+count_lines, classes, dataclasses, text processing, exception handling, file navigation
+OrderedDict, classes, slots, generators, dunder methods, making iterators
+warningutils, classes, context managers, dataclasses, generators, dunder methods, exception handling
+better ABCs, classes, metaclasses
+checksum, file processing, binary files, command line interfaces
+overloadable beta, overloadable beta
+lines2.py, lines2.py
+Version tests, classes, dunder methods, exception handling, command line interfaces
+gz, file processing, binary files, argument parsing, command line interfaces
+NoMethodCollisions beta, metaclasses, constructor
+Vector (redux), Vector (redux)
+bullet points, classes, dataclasses, regular expressions, comprehensions, dunder methods, text processing
+coalesce, decorators, comprehensions, ternary operator
+smoosh, smoosh
+EasyDict (part 2), EasyDict (part 2)
+running_mean, math, generators, looping, function
+mutable_hash, slots, recursion, list
+peekable, classes, iteration tool, dunder methods, making iterators, exception handling
+SSH log parser, dataclasses, regular expressions
+positional_only, classes, properties, decorators, constructor
+test_all.py beta, regular expressions, comprehensions, file processing, argument parsing, command line interfaces, file navigation
+dups.py, dups.py
+reconcile_accounts beta, comprehensions, list, looping
+Comparator, classes, context managers, math
+fixed2csv2.py, fixed2csv2.py
+ratelimit, classes, decorators
+pattern_rename2.py, pattern_rename2.py
+easyjson (redux), classes, slots
+computed_property, computed_property
+ReverseView, classes, making iterators
+jsonimport, classes, context managers, exception handling
+reloopable, classes, context managers, making iterators, file processing, file navigation
+split, comprehensions, generators, text processing, argument parsing, command line interfaces
+OrderedSet (redux), classes, making iterators, efficiency
+SuperMap, classes, dunder methods
+PhoneNumber, classes, regular expressions
+fancy_iterable, iterable class
+Tree, classes, dictionaries, recursion, dunder methods
+sqlite ORM, classes
+snake_case, classes, regular expressions, decorators
+at, decorators, metaclasses
+QueryList, classes, iterable class
+RandomNumber, classes, properties, descriptors, math, dunder methods
+diff_cols, csv, argument parsing, command line interfaces
+HistoryDict, classes
+zipit, binary files, command line interfaces
+coalesce_args, decorators, introspection
+replr, binary files, command line interfaces
+Model (orm redux), Model (orm redux)
+bullet points (redux), classes, dataclasses, regular expressions, comprehensions, dunder methods, text processing
+make_class, classes, efficiency
+debug_calls, decorators, introspection
+random_rename, csv, file processing, argument parsing, command line interfaces
+fancy_map, classes, iteration tool, dunder methods, making iterators
+HistoryDict (redux), classes
+replsync beta, file processing, command line interfaces
+page, file processing, argument parsing, command line interfaces
+plan_meeting, regular expressions, file processing, argument parsing, command line interfaces
+countdown, comprehensions, command line interfaces
+dunder_all, context managers, introspection
+moviestats, dictionaries, comprehensions, list, sorting, efficiency
+bind, dunder methods
+fancy_enums, iterable class, metaclasses
+Count votes, regular expressions, dictionaries, text processing, command line interfaces
+Point, classes, dataclasses, generators, dunder methods, making iterators
+parse_ranges, regular expressions, comprehensions, generators, text processing, making iterators
+matrix_from_string mini, comprehensions, math, list, looping, function
+call_later mini, 
+fix_newlines, text processing, looping, file processing, command line interfaces, conditionals
+meetup_date, comprehensions, function
+Month, classes, properties, dataclasses, slots, dunder methods, efficiency
+BankAccount, classes, properties

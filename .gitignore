@@ -1,0 +1,22 @@
+# Python virtual environment
+.venv/
+venv/
+ENV/
+
+# IDE configurations
+.idea/
+.vscode/
+
+# Python compiled cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local progress and private links
+application/solved_status.json
+application/exercise_links.json
+application/exercises.html
+
+# Local logs
+*.log

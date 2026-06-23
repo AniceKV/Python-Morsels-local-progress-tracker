@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PythonMorsels Interactive Tracker</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --surface-color: #161b22;
+            --surface-hover: #21262d;
+            --border-color: #30363d;
+            --text-color: #c9d1d9;
+            --text-muted: #8b949e;
+            
+            --primary: #8a2be2;
+            --primary-hover: #9d4edd;
+            --primary-glow: rgba(138, 43, 226, 0.15);
+            
+            --success: #2ea043;
+            --success-hover: #3fb950;
+            --success-glow: rgba(46, 160, 67, 0.15);
+            
+            --new: #38bdf8;
+            --novice: #34d399;
+            --mixed: #fb923c;
+            --intermediate: #c084fc;
+            --advanced: #f43f5e;
+            
+            --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* --- Header Section --- */
+        header {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 30%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        h1 span.logo-icon {
+            display: inline-flex;
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            color: white;
+            padding: 0.4rem 0.6rem;
+            border-radius: 12px;
+            font-size: 1.25rem;
+            -webkit-text-fill-color: white;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        /* --- Dashboard Statistics --- */
+        .stats-dashboard {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 1.5rem;
+            background: rgba(22, 27, 34, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 900px) {
+            .stats-dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .stats-main {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .stats-progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .progress-percentage {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--success-hover);
+            line-height: 1;
+        }
+
+        .progress-count {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 12px;
+            background-color: var(--bg-color);
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success), var(--success-hover));
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(63, 185, 80, 0.4);
+        }
+
+        .stats-by-level {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 600px) {
+            .stats-by-level {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .level-stat-card {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 0.75rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            transition: var(--transition);
+        }
+
+        .level-stat-card:hover {
+            border-color: var(--text-muted);
+        }
+
+        .level-stat-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .level-stat-ratio {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .level-stat-pct {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Filters Section --- */
+        .filters-panel {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .filters-row-1 {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 800px) {
+            .filters-row-1 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .search-wrapper {
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 46px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0 1rem 0 2.5rem;
+            color: var(--text-color);
+            font-family: var(--font-main);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .clear-search-btn {
+            position: absolute;
+            right: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            display: none;
+        }
+
+        .clear-search-btn:hover {
+            color: var(--text-color);
+        }
+
+        .filter-select {
+            height: 46px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0 1rem;
+            color: var(--text-color);
+            font-family: var(--font-main);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* --- Level Toggles --- */
+        .level-filters-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .filter-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-right: 0.5rem;
+        }
+
+        .level-toggle-btn {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-family: var(--font-main);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .level-toggle-btn.active {
+            border-color: currentColor;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+        }
+        
+        .level-toggle-btn.active[data-level="new"] { background-color: rgba(56, 189, 248, 0.15); color: var(--new); }
+        .level-toggle-btn.active[data-level="novice"] { background-color: rgba(52, 211, 153, 0.15); color: var(--novice); }
+        .level-toggle-btn.active[data-level="mixed"] { background-color: rgba(251, 146, 60, 0.15); color: var(--mixed); }
+        .level-toggle-btn.active[data-level="intermediate"] { background-color: rgba(192, 132, 252, 0.15); color: var(--intermediate); }
+        .level-toggle-btn.active[data-level="advanced"] { background-color: rgba(244, 63, 94, 0.15); color: var(--advanced); }
+
+        .level-toggle-btn:hover:not(.active) {
+            background-color: var(--surface-hover);
+        }
+
+        /* --- Tag Filter Multiselect --- */
+        .tag-filter-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .selected-tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            min-height: 24px;
+        }
+
+        .active-tag-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background-color: var(--primary-glow);
+            color: var(--intermediate);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .active-tag-badge button {
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+
+        /* --- Questions List Area --- */
+        .list-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 500px) {
+            .questions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --- Question Card Styling --- */
+        .question-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        .question-card.solved-card {
+            border-color: rgba(46, 160, 67, 0.4);
+        }
+        .question-card.solved-card:hover {
+            border-color: var(--success-hover);
+            box-shadow: 0 8px 24px rgba(46, 160, 67, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .question-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+
+        .level-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+        
+        .level-badge.level-new { background-color: rgba(56, 189, 248, 0.1); color: var(--new); border: 1px solid rgba(56, 189, 248, 0.2); }
+        .level-badge.level-novice { background-color: rgba(52, 211, 153, 0.1); color: var(--novice); border: 1px solid rgba(52, 211, 153, 0.2); }
+        .level-badge.level-mixed { background-color: rgba(251, 146, 60, 0.1); color: var(--mixed); border: 1px solid rgba(251, 146, 60, 0.2); }
+        .level-badge.level-intermediate { background-color: rgba(192, 132, 252, 0.1); color: var(--intermediate); border: 1px solid rgba(192, 132, 252, 0.2); }
+        .level-badge.level-advanced { background-color: rgba(244, 63, 94, 0.1); color: var(--advanced); border: 1px solid rgba(244, 63, 94, 0.2); }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .tag-badge {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tag-badge:hover {
+            color: var(--primary-hover);
+            border-color: var(--primary);
+            background-color: var(--primary-glow);
+        }
+
+        /* --- Toggle/Solved Switch --- */
+        .solved-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: auto;
+            border-top: 1px solid var(--border-color);
+            padding-top: 0.75rem;
+            user-select: none;
+        }
+
+        .checkbox-container {
+            display: block;
+            position: relative;
+            padding-left: 2rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .checkbox-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 20px;
+            width: 20px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .checkbox-container:hover input ~ .checkmark {
+            border-color: var(--text-muted);
+        }
+
+        .checkbox-container input:checked ~ .checkmark {
+            background-color: var(--success);
+            border-color: var(--success);
+            box-shadow: 0 0 8px var(--success-glow);
+        }
+
+        .checkbox-container input:checked ~ span.label-text {
+            color: var(--success-hover);
+            font-weight: 600;
+        }
+
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+
+        .checkbox-container input:checked ~ .checkmark:after {
+            display: block;
+        }
+
+        .checkbox-container .checkmark:after {
+            left: 6px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        /* --- Notes Component --- */
+        .notes-section {
+            border-top: 1px dashed var(--border-color);
+            padding-top: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .notes-toggle {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: var(--font-main);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: var(--transition);
+        }
+
+        .notes-toggle:hover {
+            color: var(--text-color);
+        }
+
+        .notes-toggle svg {
+            transition: transform 0.2s ease;
+        }
+
+        .notes-toggle.open svg {
+            transform: rotate(90deg);
+        }
+
+        .notes-drawer {
+            display: none;
+            margin-top: 0.5rem;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .notes-drawer.open {
+            display: flex;
+            animation: slideDown 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .notes-textarea {
+            width: 100%;
+            height: 70px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.5rem;
+            color: var(--text-color);
+            font-family: var(--font-main);
+            font-size: 0.85rem;
+            resize: none;
+            transition: var(--transition);
+        }
+
+        .notes-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .notes-status {
+            align-self: flex-end;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            height: 1rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 2rem;
+            background-color: var(--surface-color);
+            border: 1px dashed var(--border-color);
+            border-radius: 16px;
+            color: var(--text-muted);
+        }
+
+        .empty-state h3 {
+            color: white;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--surface-hover);
+        }
+        
+        .exercise-link-btn:hover {
+            color: white !important;
+            text-shadow: 0 0 8px var(--primary-hover);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <h1 id="main-title">
+                    <span class="logo-icon">&gt;_</span>
+                    PythonMorsels Interactive Tracker
+                </h1>
+                <button id="toggle-help-btn" class="level-toggle-btn" style="border-color: var(--primary); color: var(--intermediate); transition: var(--transition);">
+                    Setup Redirects ⚙️
+                </button>
+            </div>
+
+            <!-- Collapsible Help Panel -->
+            <div id="help-panel" class="filters-panel" style="display: none; margin-top: 0.5rem; margin-bottom: 1.5rem; border-color: var(--primary-hover); background: rgba(138, 43, 226, 0.03);">
+                <h2 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #ffffff;">How to Enable Direct Redirect Links</h2>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+                    PythonMorsels exercise pages are private and hidden behind authentication. To open exercises directly from this app (rather than falling back to Google Search), you can export link mappings using one of these two methods:
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; font-size: 0.85rem;">
+                    <div>
+                        <h3 style="color: var(--intermediate); font-size: 0.95rem; margin-bottom: 0.25rem;">Method A: Auto-parse Exercises Page</h3>
+                        <ol style="padding-left: 1.25rem; color: var(--text-color); display: flex; flex-direction: column; gap: 0.25rem;">
+                            <li>Log in to the <a href="https://www.pythonmorsels.com/exercises/" target="_blank" style="color: var(--primary-hover); text-decoration: underline;">PythonMorsels Exercises Page</a>.</li>
+                            <li>Save the page source (Ctrl+S / Cmd+S) as <strong><code>exercises.html</code></strong>.</li>
+                            <li>Place the saved file in the <strong><code>application/</code></strong> folder.</li>
+                            <li>Restart this application to automatically generate direct link mappings!</li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h3 style="color: var(--intermediate); font-size: 0.95rem; margin-bottom: 0.25rem;">Method B: Console Script Export</h3>
+                        <ol style="padding-left: 1.25rem; color: var(--text-color); display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.5rem;">
+                            <li>Go to PythonMorsels and open your browser console (F12).</li>
+                            <li>Run the following script to copy link JSON:</li>
+                        </ol>
+                        <textarea readonly style="width: 100%; height: 60px; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.25rem; color: var(--text-muted); font-family: monospace; font-size: 0.75rem; cursor: pointer; resize: none;" onclick="this.select(); navigator.clipboard.writeText(this.value); document.getElementById('copy-msg').textContent='Copied!'; setTimeout(()=>document.getElementById('copy-msg').textContent='', 2000);">const links={}; document.querySelectorAll('a[href*="/exercises/"]').forEach(a=>{const t=a.textContent.trim(); const h=a.getAttribute('href'); if(t && h && !h.endsWith('/exercises/')) {links[t]=new URL(h, window.location.origin).href;}}); console.log(JSON.stringify(links, null, 2));</textarea>
+                        <span id="copy-msg" style="font-size: 0.75rem; color: var(--success-hover); display: block; height: 12px; margin-top: 0.1rem;"></span>
+                        <p style="margin-top: 0.25rem; color: var(--text-muted);">
+                            Create a file <strong><code>exercise_links.json</code></strong> in the <strong><code>application/</code></strong> folder and paste this JSON inside it.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Statistics Dashboard -->
+            <div class="stats-dashboard">
+                <div class="stats-main">
+                    <div class="stats-progress-header">
+                        <span class="progress-percentage" id="stat-pct">0%</span>
+                        <span class="progress-count" id="stat-ratio">0 of 0 Solved</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="stat-bar"></div>
+                    </div>
+                </div>
+                <div class="stats-by-level" id="level-stats-container">
+                    <!-- Dynamic level statistics here -->
+                </div>
+            </div>
+        </header>
+
+        <!-- Filters Drawer -->
+        <section class="filters-panel" aria-label="Filters">
+            <div class="filters-row-1">
+                <!-- Search -->
+                <div class="search-wrapper">
+                    <span class="search-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </span>
+                    <input type="text" id="search-input" class="search-input" placeholder="Search questions by name...">
+                    <button id="clear-search" class="clear-search-btn" title="Clear search">&times;</button>
+                </div>
+
+                <!-- Status Filter -->
+                <div>
+                    <select id="status-select" class="filter-select">
+                        <option value="all">All Progress Status</option>
+                        <option value="unsolved">Unsolved Questions</option>
+                        <option value="solved">Solved Questions</option>
+                    </select>
+                </div>
+
+                <!-- Sorting Select -->
+                <div>
+                    <select id="sort-select" class="filter-select">
+                        <option value="name-asc">Sort: Name (A-Z)</option>
+                        <option value="name-desc">Sort: Name (Z-A)</option>
+                        <option value="level-asc">Sort: Level (New first)</option>
+                        <option value="level-desc">Sort: Level (Advanced first)</option>
+                        <option value="tags-desc">Sort: Tag Count (High to Low)</option>
+                        <option value="solved-asc">Sort: Solved Status (Unsolved first)</option>
+                        <option value="solved-desc">Sort: Solved Status (Solved first)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Level Filters -->
+            <div class="level-filters-group">
+                <span class="filter-label">Levels:</span>
+                <button class="level-toggle-btn active" data-level="new">New</button>
+                <button class="level-toggle-btn active" data-level="novice">Novice</button>
+                <button class="level-toggle-btn active" data-level="mixed">Mixed</button>
+                <button class="level-toggle-btn active" data-level="intermediate">Intermediate</button>
+                <button class="level-toggle-btn active" data-level="advanced">Advanced</button>
+            </div>
+
+            <!-- Tag Filtering -->
+            <div class="tag-filter-container">
+                <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+                    <span class="filter-label">Filter by Tag:</span>
+                    <select id="tag-select" class="filter-select" style="max-width: 250px; height: 36px; padding: 0 0.5rem; font-size: 0.9rem;">
+                        <option value="">-- Choose Tag to Filter --</option>
+                    </select>
+                </div>
+                <div class="selected-tags-container" id="selected-tags">
+                    <!-- Selected tags pills will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main>
+            <div class="list-meta">
+                <span id="filtered-count">Showing 0 of 0 questions</span>
+            </div>
+
+            <!-- Questions Grid -->
+            <div class="questions-grid" id="questions-grid">
+                <!-- Dynamically generated cards -->
+            </div>
+        </main>
+    </div>
+
+    <!-- FontAwesome/Icons replacement for caret -->
+    <svg style="display:none;">
+        <symbol id="icon-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+        </symbol>
+    </svg>
+
+    <script>
+        // State variables
+        let questionsData = [];
+        let allTags = [];
+        let selectedTags = new Set();
+        let selectedLevels = new Set(['new', 'novice', 'mixed', 'intermediate', 'advanced']);
+        let searchQuery = '';
+        let statusFilter = 'all';
+        let sortKey = 'name-asc';
+
+        // Difficulty map to numbers for sorting
+        const levelOrder = {
+            'new': 1,
+            'novice': 2,
+            'mixed': 3,
+            'intermediate': 4,
+            'advanced': 5
+        };
+
+        // DOM elements
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search');
+        const statusSelect = document.getElementById('status-select');
+        const sortSelect = document.getElementById('sort-select');
+        const tagSelect = document.getElementById('tag-select');
+        const selectedTagsContainer = document.getElementById('selected-tags');
+        const questionsGrid = document.getElementById('questions-grid');
+        const filteredCountEl = document.getElementById('filtered-count');
+        const statPctEl = document.getElementById('stat-pct');
+        const statRatioEl = document.getElementById('stat-ratio');
+        const statBarEl = document.getElementById('stat-bar');
+        const levelStatsContainer = document.getElementById('level-stats-container');
+
+        // Fetch all questions from the server
+        async function fetchQuestions() {
+            try {
+                const response = await fetch('/api/questions');
+                const data = await response.json();
+                if (data.error) {
+                    questionsGrid.innerHTML = `<div class="empty-state"><h3>Error</h3><p>${data.error}</p></div>`;
+                    return;
+                }
+                questionsData = data.questions || [];
+                allTags = data.tags || [];
+                
+                populateTagDropdown();
+                updateStats();
+                applyFiltersAndRender();
+            } catch (err) {
+                console.error("Error fetching questions data:", err);
+                questionsGrid.innerHTML = `<div class="empty-state"><h3>Error Connecting</h3><p>Could not connect to backend server. Please verify app.py is running.</p></div>`;
+            }
+        }
+
+        // Initialize level stats UI
+        function renderLevelStatsSkeleton() {
+            levelStatsContainer.innerHTML = Object.keys(levelOrder).map(level => `
+                <div class="level-stat-card" id="level-stat-${level}">
+                    <span class="level-stat-name" style="color: var(--${level})">${level}</span>
+                    <span class="level-stat-ratio">0/0</span>
+                    <span class="level-stat-pct">0%</span>
+                </div>
+            `).join('');
+        }
+
+        // Populate Tag Filter Select
+        function populateTagDropdown() {
+            tagSelect.innerHTML = '<option value="">-- Choose Tag to Filter --</option>';
+            allTags.forEach(tag => {
+                const opt = document.createElement('option');
+                opt.value = tag;
+                opt.textContent = `${tag} (${questionsData.filter(q => q.tags.includes(tag)).length})`;
+                tagSelect.appendChild(opt);
+            });
+        }
+
+        // Calculate and Update Dashboard Stats
+        function updateStats() {
+            const total = questionsData.length;
+            const solvedCount = questionsData.filter(q => q.solved).length;
+            const percentage = total > 0 ? Math.round((solvedCount / total) * 100) : 0;
+
+            statPctEl.textContent = `${percentage}%`;
+            statRatioEl.textContent = `${solvedCount} of ${total} Solved`;
+            statBarEl.style.width = `${percentage}%`;
+
+            // Update by level statistics
+            Object.keys(levelOrder).forEach(level => {
+                const lvlQuestions = questionsData.filter(q => q.level === level);
+                const lvlTotal = lvlQuestions.length;
+                const lvlSolved = lvlQuestions.filter(q => q.solved).length;
+                const lvlPercentage = lvlTotal > 0 ? Math.round((lvlSolved / lvlTotal) * 100) : 0;
+
+                const cardEl = document.getElementById(`level-stat-${level}`);
+                if (cardEl) {
+                    cardEl.querySelector('.level-stat-ratio').textContent = `${lvlSolved}/${lvlTotal}`;
+                    cardEl.querySelector('.level-stat-pct').textContent = `${lvlPercentage}%`;
+                }
+            });
+        }
+
+        // Add tag filter
+        function addTagFilter(tag) {
+            if (!tag || selectedTags.has(tag)) return;
+            selectedTags.add(tag);
+            renderSelectedTags();
+            applyFiltersAndRender();
+        }
+
+        // Remove tag filter
+        function removeTagFilter(tag) {
+            selectedTags.delete(tag);
+            renderSelectedTags();
+            applyFiltersAndRender();
+        }
+
+        // Render selected tag pills
+        function renderSelectedTags() {
+            selectedTagsContainer.innerHTML = '';
+            selectedTags.forEach(tag => {
+                const badge = document.createElement('span');
+                badge.className = 'active-tag-badge';
+                badge.innerHTML = `
+                    ${tag}
+                    <button onclick="removeTagFilter('${tag}')" aria-label="Remove filter for ${tag}">&times;</button>
+                `;
+                selectedTagsContainer.appendChild(badge);
+            });
+        }
+
+        // API interaction - Toggle Solved Status
+        async function toggleSolved(name, isChecked, cardId) {
+            const cardEl = document.getElementById(cardId);
+            if (isChecked) {
+                cardEl.classList.add('solved-card');
+            } else {
+                cardEl.classList.remove('solved-card');
+            }
+
+            try {
+                const response = await fetch('/api/toggle-solved', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, solved: isChecked })
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Update local state
+                    const qObj = questionsData.find(q => q.name === name);
+                    if (qObj) qObj.solved = isChecked;
+                    updateStats();
+                } else {
+                    alert("Error saving solved status.");
+                }
+            } catch (err) {
+                console.error("Error communicating with server:", err);
+                alert("Failed to toggle solved. Backend server connection lost.");
+            }
+        }
+
+        // Debounce helper for saving notes
+        const debounceTimers = {};
+        function saveNoteDebounced(name, noteText, statusElId) {
+            const statusEl = document.getElementById(statusElId);
+            statusEl.textContent = 'Saving...';
+
+            if (debounceTimers[name]) {
+                clearTimeout(debounceTimers[name]);
+            }
+
+            debounceTimers[name] = setTimeout(async () => {
+                try {
+                    const response = await fetch('/api/save-note', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, note: noteText })
+                    });
+                    const result = await response.json();
+                    if (result.success) {
+                        statusEl.textContent = 'Saved!';
+                        // Update local data
+                        const qObj = questionsData.find(q => q.name === name);
+                        if (qObj) qObj.note = noteText;
+                        setTimeout(() => {
+                            if (statusEl.textContent === 'Saved!') {
+                                statusEl.textContent = '';
+                            }
+                        }, 2000);
+                    } else {
+                        statusEl.textContent = 'Error saving';
+                    }
+                } catch (err) {
+                    console.error("Save note error:", err);
+                    statusEl.textContent = 'Offline (unsaved)';
+                }
+            }, 500);
+        }
+
+        // Filter and Sort implementation
+        function applyFiltersAndRender() {
+            let filtered = questionsData.filter(q => {
+                // Search query filter (matches name or tags)
+                const matchesSearch = q.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                     q.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
+                
+                // Level filter
+                const matchesLevel = selectedLevels.has(q.level);
+
+                // Solved filter
+                const matchesStatus = statusFilter === 'all' || 
+                                     (statusFilter === 'solved' && q.solved) || 
+                                     (statusFilter === 'unsolved' && !q.solved);
+
+                // Tags filter (must match ALL selected tags)
+                const matchesTags = selectedTags.size === 0 || 
+                                    Array.from(selectedTags).every(tag => q.tags.includes(tag));
+
+                return matchesSearch && matchesLevel && matchesStatus && matchesTags;
+            });
+
+            // Sorting logic
+            filtered.sort((a, b) => {
+                if (sortKey === 'name-asc') {
+                    return a.name.localeCompare(b.name);
+                } else if (sortKey === 'name-desc') {
+                    return b.name.localeCompare(a.name);
+                } else if (sortKey === 'level-asc') {
+                    const diff = levelOrder[a.level] - levelOrder[b.level];
+                    return diff !== 0 ? diff : a.name.localeCompare(b.name);
+                } else if (sortKey === 'level-desc') {
+                    const diff = levelOrder[b.level] - levelOrder[a.level];
+                    return diff !== 0 ? diff : a.name.localeCompare(b.name);
+                } else if (sortKey === 'tags-desc') {
+                    const diff = b.tags.length - a.tags.length;
+                    return diff !== 0 ? diff : a.name.localeCompare(b.name);
+                } else if (sortKey === 'solved-asc') {
+                    if (a.solved === b.solved) return a.name.localeCompare(b.name);
+                    return a.solved ? 1 : -1;
+                } else if (sortKey === 'solved-desc') {
+                    if (a.solved === b.solved) return a.name.localeCompare(b.name);
+                    return a.solved ? -1 : 1;
+                }
+                return 0;
+            });
+
+            // Update item count
+            filteredCountEl.textContent = `Showing ${filtered.length} of ${questionsData.length} questions`;
+
+            renderQuestionsGrid(filtered);
+        }
+
+        // Render the actual Grid
+        function renderQuestionsGrid(questions) {
+            questionsGrid.innerHTML = '';
+            
+            if (questions.length === 0) {
+                questionsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No questions found</h3>
+                        <p>Adjust your search query or filters to see results.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            questions.forEach(q => {
+                const cardId = `q-card-${q.id}`;
+                const statusId = `status-${q.id}`;
+                const drawerId = `drawer-${q.id}`;
+                const toggleId = `toggle-${q.id}`;
+
+                const card = document.createElement('div');
+                card.className = `question-card ${q.solved ? 'solved-card' : ''}`;
+                card.id = cardId;
+                
+                // Compile tags list HTML
+                const tagsHtml = q.tags.map(tag => `
+                    <span class="tag-badge" onclick="addTagFilter('${tag}')">${tag}</span>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <span class="question-name">${q.name}</span>
+                        <span class="level-badge level-${q.level}">${q.level}</span>
+                    </div>
+
+                    <div class="card-tags">
+                        ${tagsHtml || '<span style="color: var(--text-muted); font-size: 0.75rem; font-style: italic;">No tags</span>'}
+                    </div>
+
+                    <div class="solved-control" style="display: flex; justify-content: space-between; align-items: center;">
+                        <label class="checkbox-container">
+                            <input type="checkbox" ${q.solved ? 'checked' : ''} onchange="toggleSolved('${q.name}', this.checked, '${cardId}')">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Solved</span>
+                        </label>
+                        <a href="${q.link || `https://www.google.com/search?q=site:pythonmorsels.com/exercises/+%22${encodeURIComponent(q.name)}%22`}" 
+                           target="_blank" 
+                           class="exercise-link-btn" 
+                           title="${q.link ? 'Open direct link to PythonMorsels exercise' : 'Google Search fallback for this exercise'}"
+                           style="color: var(--primary-hover); text-decoration: none; font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.25rem; transition: var(--transition);">
+                           ${q.link ? 'Open Exercise ↗' : 'Search Exercise 🔍'}
+                        </a>
+                    </div>
+
+                    <!-- Notes Section -->
+                    <div class="notes-section">
+                        <button class="notes-toggle" id="${toggleId}" onclick="toggleNotesDrawer('${drawerId}', '${toggleId}')">
+                            <svg width="12" height="12" style="transform: rotate(0deg); fill: currentColor;"><use href="#icon-caret"></use></svg>
+                            Personal Notes
+                        </button>
+                        <div class="notes-drawer" id="${drawerId}">
+                            <textarea class="notes-textarea" placeholder="Jot down notes or hints here..." 
+                                      oninput="saveNoteDebounced('${q.name}', this.value, '${statusId}')">${q.note || ''}</textarea>
+                            <span class="notes-status" id="${statusId}"></span>
+                        </div>
+                    </div>
+                `;
+                questionsGrid.appendChild(card);
+            });
+        }
+
+        // Toggle notes drawer open/close
+        function toggleNotesDrawer(drawerId, toggleId) {
+            const drawer = document.getElementById(drawerId);
+            const toggle = document.getElementById(toggleId);
+            
+            if (drawer.classList.contains('open')) {
+                drawer.classList.remove('open');
+                toggle.classList.remove('open');
+                toggle.querySelector('svg').style.transform = 'rotate(0deg)';
+            } else {
+                drawer.classList.add('open');
+                toggle.classList.add('open');
+                toggle.querySelector('svg').style.transform = 'rotate(90deg)';
+                // Focus textarea
+                drawer.querySelector('textarea').focus();
+            }
+        }
+
+        // Event listeners set up
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtn.style.display = searchQuery ? 'block' : 'none';
+            applyFiltersAndRender();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            searchQuery = '';
+            clearSearchBtn.style.display = 'none';
+            searchInput.focus();
+            applyFiltersAndRender();
+        });
+
+        statusSelect.addEventListener('change', (e) => {
+            statusFilter = e.target.value;
+            applyFiltersAndRender();
+        });
+
+        sortSelect.addEventListener('change', (e) => {
+            sortKey = e.target.value;
+            applyFiltersAndRender();
+        });
+
+        tagSelect.addEventListener('change', (e) => {
+            const val = e.target.value;
+            if (val) {
+                addTagFilter(val);
+                tagSelect.value = ''; // reset dropdown selection
+            }
+        });
+
+        // Setup level filter buttons toggles
+        document.querySelectorAll('.level-toggle-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const lvl = btn.getAttribute('data-level');
+                if (selectedLevels.has(lvl)) {
+                    // Don't allow deselecting all levels
+                    if (selectedLevels.size > 1) {
+                        selectedLevels.delete(lvl);
+                        btn.classList.remove('active');
+                    }
+                } else {
+                    selectedLevels.add(lvl);
+                    btn.classList.add('active');
+                }
+                applyFiltersAndRender();
+            });
+        });
+
+        // Toggle Redirect Help panel
+        const toggleHelpBtn = document.getElementById('toggle-help-btn');
+        const helpPanel = document.getElementById('help-panel');
+        if (toggleHelpBtn && helpPanel) {
+            toggleHelpBtn.addEventListener('click', () => {
+                if (helpPanel.style.display === 'none') {
+                    helpPanel.style.display = 'block';
+                    toggleHelpBtn.classList.add('active');
+                } else {
+                    helpPanel.style.display = 'none';
+                    toggleHelpBtn.classList.remove('active');
+                }
+            });
+        }
+
+        // Initialize App
+        renderLevelStatsSkeleton();
+        fetchQuestions();
+    </script>
+</body>
+</html>

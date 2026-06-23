@@ -15,11 +15,13 @@ An interactive local dashboard to track, search, filter, and directly launch Pyt
    ```
 2. Open **`http://localhost:8000/`** in your browser.
 
-## Enable Direct Links (Redirector)
-1. Log in to [Python Morsels Exercises](https://www.pythonmorsels.com/exercises/).
-2. Run the console export script (visible under the **Setup Redirects ⚙️** panel in the app UI) to extract links.
-3. Paste the output JSON into **`application/exercise_links.json`**.
-4. Clean and normalize the links database:
+## Direct Links (Redirector)
+Direct launch links for all 292 exercises are **pre-populated** out-of-the-box. You only need to be logged in to your account at Python Morsels in your browser.
+
+If you want to update or scrape new links in the future:
+1. Run the console export script (visible under the **Setup Redirects ⚙️** panel in the app UI) on Python Morsels.
+2. Paste the output JSON into **`application/exercise_links.json`**.
+3. Clean and normalize the database:
    ```bash
    python application/clean_links.py
    ```

@@ -15,7 +15,6 @@ __pycache__/
 
 # Local progress and private links
 application/solved_status.json
-application/exercise_links.json
 application/exercises.html
 
 # Local logs
